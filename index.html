@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7in1 Impact Ecosystem | Connecting NGOs, Volunteers, & CSR</title>
+  <meta name="description" content="Connecting NGOs, Volunteers, and CSR Companies to drive massive social impact in India. Donate, volunteer, or support projects.">
+  <meta name="keywords" content="NGO, Volunteer, CSR, India, Social Impact, Donation, 7in1 Impact Ecosystem">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom unified Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="header-nav">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <i class="fa-solid fa-handshake" style="color: #10b981;"></i>
+        <span>7in1 Impact Ecosystem</span>
+      </a>
+
+      <button class="menu-toggle" aria-label="Toggle Navigation Menu">
+        <i class="fa-solid fa-bars fs-4"></i>
+      </button>
+
+      <nav class="nav-menu">
+        <span class="nav-link-custom" onclick="document.getElementById('services').scrollIntoView({ behavior: 'smooth' })">Services</span>
+        <a href="events.html" class="nav-link-custom">Events</a>
+        <a href="blog.html" class="nav-link-custom">Blog</a>
+        <a href="contact.html" class="nav-link-custom">Contact Us</a>
+        
+        <!-- Authentication Action Container -->
+        <div id="navbar-auth-container" style="display: inline-flex; align-items: center; gap: 1.5rem;">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Homepage Content -->
+  <main class="main-content">
+    
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content fade-in">
+        <span class="hero-welcome">WELCOME To 7in1 Impact Ecosystem</span>
+        <h1 class="hero-title">
+          Connecting <span class="hero-gradient-text">NGOs, Volunteers</span> and <span class="hero-gradient-text">Companies</span> To Create A Real Social Impact In India.
+        </h1>
+        <p class="hero-desc">
+          Join hands in building India’s largest collaborative ecosystem for community-driven progress. Let’s accelerate social development, align CSR initiatives, and empower volunteers.
+        </p>
+        <h3 class="hero-subtitle">Be the change you wish to see in the world</h3>
+        
+        <div class="hero-actions">
+          <button class="primary-btn">Get Started Now</button>
+          <button class="secondary-btn" onclick="document.getElementById('services').scrollIntoView({ behavior: 'smooth' })">
+            Explore Services
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section">
+      <div class="section-header">
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-sub">Empowering social change through dedicated marketplace channels and campaigns.</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Card 1 -->
+        <article class="service-card glass">
+          <div class="card-img-wrapper">
+            <img 
+              src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&q=80&w=800" 
+              alt="NGO Marketplace" 
+              class="card-img"
+            />
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">NGO Marketplace</h3>
+            <p class="card-desc">
+              A dedicated space for NGOs to showcase their verified projects, align with CSR goals, list requirements, and gain transparent corporate backing.
+            </p>
+            <a href="blog.html" class="card-link">
+              <span>Explore Projects</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="service-card glass">
+          <div class="card-img-wrapper">
+            <img 
+              src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&q=80&w=800" 
+              alt="You Can Donate Anything" 
+              class="card-img"
+            />
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">You Can Donate Anything</h3>
+            <p class="card-desc">
+              Seamless channels to donate funds, technology, education kits, medical supplies, or dry rations directly to communities in urgent need.
+            </p>
+            <a href="contact.html" class="card-link">
+              <span>Start Donating</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="service-card glass">
+          <div class="card-img-wrapper">
+            <img 
+              src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&q=80&w=800" 
+              alt="Volunteer Campaign" 
+              class="card-img"
+            />
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Volunteer Campaign</h3>
+            <p class="card-desc">
+              Mobilizing active citizens for weekend drives, teaching bootcamps, tree plantations, clean-up operations, and emergency response programs.
+            </p>
+            <a href="events.html" class="card-link">
+              <span>Join Campaigns</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events" class="section">
+      <div class="section-header">
+        <h2 class="section-title">Active Campaigns & Events</h2>
+        <p class="section-sub">Join hands and support upcoming events driving impact across the nation.</p>
+      </div>
+
+      <div class="list-grid" id="events-container">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="section">
+      <div class="section-header">
+        <h2 class="section-title">Blog Section</h2>
+        <p class="section-sub">Read detailed reports and educational insights from verified ecosystem stories.</p>
+      </div>
+
+      <div class="list-grid" id="blogs-container">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <span class="hero-welcome" style="margin-bottom: 1rem;">CONTACT US</span>
+          <h3>Get In Touch With Us</h3>
+          <p>
+            Have questions about how your NGO can register, or how your company can align its CSR budget with verified causes? Write to us, and our team will connect with you.
+          </p>
+
+          <div class="contact-details">
+            <div class="contact-detail-item">
+              <div class="icon-circle"><i class="fa-solid fa-phone"></i></div>
+              <div class="detail-text">
+                <h4>WhatsApp Helpline</h4>
+                <p>+91 8160252215</p>
+              </div>
+            </div>
+            <div class="contact-detail-item">
+              <div class="icon-circle"><i class="fa-solid fa-envelope"></i></div>
+              <div class="detail-text">
+                <h4>Email Address</h4>
+                <p>support@7in1impact.org</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form id="homepage-contact-form-element" class="contact-form glass" style="padding: 2rem; border-radius: 16px;">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" class="input" placeholder="e.g. Rahul Patel" required />
+          </div>
+          <div class="form-group">
+            <label>Mobile Number</label>
+            <input type="tel" class="input" placeholder="e.g. +91 9876543210" required />
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" class="input" placeholder="e.g. rahul@gmail.com" required />
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea class="textarea" placeholder="Describe your inquiry or support cause..." required></textarea>
+          </div>
+          <button type="submit" class="submit-btn">
+            Send via WhatsApp
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Story Corner Button -->
+  <button class="story-corner-btn pulse-animation" onclick="window.location.href = 'story-corner/blog-detail.html'">
+    <i class="fa-solid fa-book-open"></i>
+    <span>Story Corner</span>
+  </button>
+
+  <!-- Authentication Modal Overlay (Shared login/register component) -->
+  <div class="overlay" id="auth-modal-overlay">
+    <div class="modal-content-custom glass">
+      <button class="close-btn" id="auth-close-btn" aria-label="Close Modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="modal-body-custom">
+        <h2 class="modal-title-custom" id="auth-modal-title">Welcome Back</h2>
+
+        <div class="tabs">
+          <button class="tab active-tab" id="tab-login">Login</button>
+          <button class="tab" id="tab-register">Registration</button>
+        </div>
+
+        <!-- Feedback Alert Messages -->
+        <div class="form-error" id="auth-error-msg" style="display: none;"></div>
+        <div class="form-success" id="auth-success-msg" style="display: none;"></div>
+
+        <!-- LOGIN FORM -->
+        <form id="login-form-element">
+          <div class="form-group mb-3">
+            <label>Admin UserID / Email</label>
+            <input type="text" id="login-id" class="input" placeholder="e.g. admin" required />
+          </div>
+          <div class="form-group mb-4">
+            <label>Password</label>
+            <input type="password" id="login-password" class="input" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="submit-btn w-100">Login</button>
+          <div style="text-align: center; margin-top: 1rem;">
+            <a href="#" id="forgot-creds-btn" style="color: var(--primary); font-size: 0.85rem; text-decoration: underline; font-weight: 500;">Forgot ID / Password?</a>
+          </div>
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form id="register-form-element" style="display: none;">
+          <div class="form-group mb-3">
+            <label>Register As</label>
+            <div class="role-select">
+              <button type="button" class="role-btn role-btn-active" data-role="volunteer">Volunteer</button>
+              <button type="button" class="role-btn" data-role="ngo">NGO</button>
+              <button type="button" class="role-btn" data-role="csr">CSR Company</button>
+            </div>
+          </div>
+          <div class="form-group mb-3">
+            <label>Full Name</label>
+            <input type="text" id="reg-name" class="input" placeholder="e.g. John Doe" required />
+          </div>
+          <div class="form-group mb-3">
+            <label>Mobile Number</label>
+            <input type="tel" id="reg-mobile" class="input" placeholder="e.g. +91 9876543210" required />
+          </div>
+          <div class="form-group mb-3">
+            <label>Email Address</label>
+            <input type="email" id="reg-email" class="input" placeholder="e.g. john@example.com" required />
+          </div>
+          <div class="form-group mb-3" id="register-org-group" style="display: none;">
+            <label>Organization Name</label>
+            <input type="text" id="org-name" class="input" placeholder="e.g. Green Earth Foundation" />
+          </div>
+          <div class="form-group mb-3">
+            <label>Password</label>
+            <input type="password" id="reg-password" class="input" placeholder="Min 6 characters" required />
+          </div>
+          <div class="form-group mb-4">
+            <label>Confirm Password</label>
+            <input type="password" id="reg-confirm-password" class="input" placeholder="Re-enter password" required />
+          </div>
+          <button type="submit" class="submit-btn w-100">Register</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Main client app script -->
+  <script src="app.js"></script>
+</body>
+</html>

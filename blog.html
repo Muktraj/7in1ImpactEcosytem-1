@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stories of Impact | 7in1 Impact Ecosystem</title>
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom unified Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="header-nav header-scrolled">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <i class="fa-solid fa-handshake" style="color: #10b981;"></i>
+        <span>7in1 Impact Ecosystem</span>
+      </a>
+
+      <button class="menu-toggle" aria-label="Toggle Navigation Menu">
+        <i class="fa-solid fa-bars fs-4"></i>
+      </button>
+
+      <nav class="nav-menu">
+        <a href="index.html#services" class="nav-link-custom">Services</a>
+        <a href="events.html" class="nav-link-custom">Events</a>
+        <a href="blog.html" class="nav-link-custom" style="color: var(--text-main);">Blog</a>
+        <a href="contact.html" class="nav-link-custom">Contact Us</a>
+        
+        <!-- Authentication Action Container -->
+        <div id="navbar-auth-container" style="display: inline-flex; align-items: center; gap: 1.5rem;">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="main-content">
+    
+    <section class="section" style="margin-top: 90px; min-height: 85vh;">
+      <div class="section-header">
+        <h1 class="section-title">Stories of Impact</h1>
+        <p class="section-sub">Read detailed reports and educational insights from verified ecosystem stories.</p>
+      </div>
+
+      <div class="list-grid" id="blogs-container">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Story Corner Button -->
+  <button class="story-corner-btn pulse-animation" onclick="window.location.href = 'story-corner/blog-detail.html'">
+    <i class="fa-solid fa-book-open"></i>
+    <span>Story Corner</span>
+  </button>
+
+  <!-- Authentication Modal Overlay (Shared login/register component) -->
+  <div class="overlay" id="auth-modal-overlay">
+    <div class="modal-content-custom glass">
+      <button class="close-btn" id="auth-close-btn" aria-label="Close Modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="modal-body-custom">
+        <h2 class="modal-title-custom" id="auth-modal-title">Welcome Back</h2>
+
+        <div class="tabs">
+          <button class="tab active-tab" id="tab-login">Login</button>
+          <button class="tab" id="tab-register">Registration</button>
+        </div>
+
+        <!-- Feedback Alert Messages -->
+        <div class="form-error" id="auth-error-msg" style="display: none;"></div>
+        <div class="form-success" id="auth-success-msg" style="display: none;"></div>
+
+        <!-- LOGIN FORM -->
+        <form id="login-form-element">
+          <div class="form-group mb-3">
+            <label>Admin UserID / Email</label>
+            <input type="text" id="login-id" class="input" placeholder="e.g. admin" required />
+          </div>
+          <div class="form-group mb-4">
+            <label>Password</label>
+            <input type="password" id="login-password" class="input" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="submit-btn w-100">Login</button>
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form id="register-form-element" style="display: none;">
+          <div class="form-group mb-3">
+            <label>Register As</label>
+            <div class="role-select">
+              <button type="button" class="role-btn role-btn-active" data-role="volunteer">Volunteer</button>
+              <button type="button" class="role-btn" data-role="ngo">NGO</button>
+              <button type="button" class="role-btn" data-role="csr">CSR Company</button>
+            </div>
+          </div>
+          <div class="form-group mb-3">
+            <label>Full Name</label>
+            <input type="text" id="reg-name" class="input" placeholder="e.g. John Doe" required />
+          </div>
+          <div class="form-group mb-3">
+            <label>Mobile Number</label>
+            <input type="tel" id="reg-mobile" class="input" placeholder="e.g. +91 9876543210" required />
+          </div>
+          <div class="form-group mb-3">
+            <label>Email Address</label>
+            <input type="email" id="reg-email" class="input" placeholder="e.g. john@example.com" required />
+          </div>
+          <div class="form-group mb-3" id="register-org-group" style="display: none;">
+            <label>Organization Name</label>
+            <input type="text" id="org-name" class="input" placeholder="e.g. Green Earth Foundation" />
+          </div>
+          <div class="form-group mb-3">
+            <label>Password</label>
+            <input type="password" id="reg-password" class="input" placeholder="Min 6 characters" required />
+          </div>
+          <div class="form-group mb-4">
+            <label>Confirm Password</label>
+            <input type="password" id="reg-confirm-password" class="input" placeholder="Re-enter password" required />
+          </div>
+          <button type="submit" class="submit-btn w-100">Register</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Main client app script -->
+  <script src="app.js"></script>
+</body>
+</html>
