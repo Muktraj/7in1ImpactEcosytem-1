@@ -35,6 +35,23 @@ function initAdminDashboard() {
     window.location.href = 'index.html';
   });
 
+  // Mobile menu toggle
+  const menuToggle = document.querySelector('.menu-toggle');
+  const navMenu = document.querySelector('.nav-menu');
+  if (menuToggle && navMenu) {
+    menuToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('open');
+      const icon = menuToggle.querySelector('i');
+      if (icon) {
+        if (navMenu.classList.contains('open')) {
+          icon.className = 'fa-solid fa-xmark fs-4';
+        } else {
+          icon.className = 'fa-solid fa-bars fs-4';
+        }
+      }
+    });
+  }
+
   sidebarButtons.forEach(btn => {
     btn.addEventListener('click', () => {
       sidebarButtons.forEach(b => b.classList.remove('admin-sidebar-btn-active'));
@@ -84,21 +101,21 @@ function renderActiveTab() {
 
   if (activeTab === 'users') {
     panelTitle.innerText = 'Users Register';
-    addBtn.style.display = 'block';
+    addBtn.style.display = '';
     addBtn.innerHTML = '<i class="fa-solid fa-download"></i> Download Excel';
     addBtn.style.backgroundColor = '#10b981';
     addBtn.onclick = downloadExcel;
     renderUsersTable(tableContainer);
   } else if (activeTab === 'events') {
     panelTitle.innerText = 'Events / Campaigns';
-    addBtn.style.display = 'block';
+    addBtn.style.display = '';
     addBtn.innerHTML = '<i class="fa-solid fa-plus"></i> Create Event';
     addBtn.style.backgroundColor = '';
     addBtn.onclick = () => showForm();
     renderEventsTable(tableContainer);
   } else if (activeTab === 'blogs') {
     panelTitle.innerText = 'Impact Stories & Blogs';
-    addBtn.style.display = 'block';
+    addBtn.style.display = '';
     addBtn.innerHTML = '<i class="fa-solid fa-plus"></i> Create Blog';
     addBtn.style.backgroundColor = '';
     addBtn.onclick = () => showForm();

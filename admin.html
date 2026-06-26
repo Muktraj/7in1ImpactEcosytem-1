@@ -15,16 +15,32 @@
 </head>
 <body>
 
+  <!-- Navigation Bar -->
+  <header class="header-nav header-scrolled">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <i class="fa-solid fa-handshake" style="color: #10b981;"></i>
+        <span>7in1 Impact Ecosystem</span>
+      </a>
+
+      <button class="menu-toggle" aria-label="Toggle Navigation Menu">
+        <i class="fa-solid fa-bars fs-4"></i>
+      </button>
+
+      <nav class="nav-menu">
+        <a href="index.html#services" class="nav-link-custom">Services</a>
+        <a href="events.html" class="nav-link-custom">Events</a>
+        <a href="blog.html" class="nav-link-custom">Blog</a>
+        <a href="contact.html" class="nav-link-custom">Contact Us</a>
+        <a href="admin.html" class="nav-link-custom" style="color: var(--text-main);">Admin Panel</a>
+        <button class="nav-auth-btn" id="admin-logout-btn" style="background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); color: #f87171;">Logout</button>
+      </nav>
+    </div>
+  </header>
+
   <!-- Admin Dashboard Container -->
   <main class="admin-container">
     <div class="admin-inner">
-      <header class="admin-header">
-        <h1 class="admin-title">Admin Panel</h1>
-        <button class="admin-logout-btn" id="admin-logout-btn">
-          <i class="fa-solid fa-arrow-right-from-bracket"></i>
-          <span>Logout</span>
-        </button>
-      </header>
 
       <div class="admin-layout">
         <!-- Sidebar Navigation -->
@@ -72,7 +88,7 @@
           </div>
 
           <!-- Listing Tables Container -->
-          <div class="admin-table-container" id="admin-table-container">
+          <div class="admin-table-container table-responsive" id="admin-table-container">
             <!-- Rendered dynamically by admin.js -->
           </div>
         </section>
