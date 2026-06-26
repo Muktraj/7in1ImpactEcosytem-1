@@ -1,3 +1,12 @@
+// Clear any stored authentication from previous testing sessions on initial load of the browser session
+if (!sessionStorage.getItem('session_active')) {
+  localStorage.removeItem('adminToken');
+  localStorage.removeItem('currentUser');
+  sessionStorage.removeItem('adminToken');
+  sessionStorage.removeItem('currentUser');
+  sessionStorage.setItem('session_active', 'true');
+}
+
 // API base URL configuration
 const API_URL = 'http://localhost:3001/api';
 
@@ -48,8 +57,8 @@ function updateNavbarAuthUI() {
   const authContainer = document.getElementById('navbar-auth-container');
   if (!authContainer) return;
 
-  const adminToken = localStorage.getItem('adminToken');
-  const currentUserStr = localStorage.getItem('currentUser');
+  const adminToken = sessionStorage.getItem('adminToken');
+  const currentUserStr = sessionStorage.getItem('currentUser');
 
   if (adminToken) {
     // Admin Logged In UI
@@ -127,8 +136,8 @@ function renderDefaultAuthBtn(container) {
 }
 
 function logoutUser() {
-  localStorage.removeItem('adminToken');
-  localStorage.removeItem('currentUser');
+  sessionStorage.removeItem('adminToken');
+  sessionStorage.removeItem('currentUser');
   updateNavbarAuthUI();
   // Redirect to index if we are on admin panel
   if (window.location.pathname.includes('admin.html')) {
@@ -304,14 +313,14 @@ async function handleLoginSubmit(e) {
         throw new Error(data.message || 'Invalid Admin credentials');
       }
 
-      localStorage.setItem('adminToken', data.accessToken);
+      sessionStorage.setItem('adminToken', data.accessToken);
       showAuthSuccess('Admin login successful! Redirecting...');
       setTimeout(() => {
         window.location.href = 'admin.html';
       }, 1000);
     } catch (err) {
       if (loginPwd === currentAdminPassword) {
-        localStorage.setItem('adminToken', 'mock-admin-token');
+        sessionStorage.setItem('adminToken', 'mock-admin-token');
         showAuthSuccess('Admin login successful! [Demo Offline Mode]');
         setTimeout(() => {
           window.location.href = 'admin.html';
@@ -329,7 +338,7 @@ async function handleLoginSubmit(e) {
     );
 
     if (user) {
-      localStorage.setItem('currentUser', JSON.stringify(user));
+      sessionStorage.setItem('currentUser', JSON.stringify(user));
       showAuthSuccess(`Welcome back, ${user.fullName}!`);
       setTimeout(() => {
         closeAuthModal();
@@ -484,11 +493,7 @@ async function getEventsData() {
     if (savedEvents) {
       return JSON.parse(savedEvents).filter(e => e.published);
     }
-    // Return default initial list
-    return [
-      { id: 1, title: 'Green India Plantation Drive', description: 'Join hands with corporate volunteers to plant 5000+ native saplings in urban areas to combat pollution.', date: 'July 15, 2026', location: 'Sanjay Gandhi National Park, Mumbai', published: true, ngoName: 'Eco-Care Foundation', instagramId: '7in1impact' },
-      { id: 2, title: 'Skill Development Workshop for Youth', description: 'CSR-supported mentoring and coding bootcamp session to empower underprivileged youth with digital skills.', date: 'August 02, 2026', location: 'Tech Hub, Bangalore', published: true, ngoName: 'EduFuture India NGO', instagramId: '7in1impact' }
-    ];
+    return [];
   }
 }
 
@@ -503,10 +508,7 @@ async function getBlogsData() {
     if (savedBlogs) {
       return JSON.parse(savedBlogs).filter(b => b.published);
     }
-    // Return default initial list
-    return [
-      { id: 1, title: 'The Rise of CSR Partnerships in Rural India', excerpt: 'Exploring how corporations are aligning with local NGOs to construct sustainable educational and healthcare infrastructures.', content: 'Corporate Social Responsibility (CSR) in India has evolved from simple donations to deeply collaborative partnerships...', image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=800', author: 'Aarav Mehta', date: 'June 18, 2026', published: true, instagramId: '7in1impact' }
-    ];
+    return [];
   }
 }
 

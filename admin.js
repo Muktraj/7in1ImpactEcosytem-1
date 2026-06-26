@@ -10,7 +10,7 @@ let blogs = [];
 
 document.addEventListener('DOMContentLoaded', () => {
   // Check auth
-  const token = localStorage.getItem('adminToken');
+  const token = sessionStorage.getItem('adminToken');
   if (!token) {
     window.location.href = 'index.html';
     return;
@@ -31,7 +31,7 @@ function initAdminDashboard() {
   const formElement = document.getElementById('admin-form-element');
 
   logoutBtn?.addEventListener('click', () => {
-    localStorage.removeItem('adminToken');
+    sessionStorage.removeItem('adminToken');
     window.location.href = 'index.html';
   });
 
@@ -227,33 +227,21 @@ async function fetchData() {
     if (savedUsers) {
       users = JSON.parse(savedUsers);
     } else {
-      users = [
-        { id: 1, fullName: 'Amit Sharma', mobileNumber: '9876543210', email: 'amit@volunteer.com', role: 'volunteer' },
-        { id: 2, fullName: 'Sneha Rao', mobileNumber: '9123456789', email: 'contact@helpinghands.ngo', role: 'ngo', organizationName: 'Helping Hands India' },
-        { id: 3, fullName: 'Rishabh Goel', mobileNumber: '8888888888', email: 'csr@infotech.com', role: 'csr', organizationName: 'InfoTech CSR Foundation' }
-      ];
-      localStorage.setItem('admin_users', JSON.stringify(users));
+      users = [];
     }
 
     const savedEvents = localStorage.getItem('admin_events');
     if (savedEvents) {
       events = JSON.parse(savedEvents);
     } else {
-      events = [
-        { id: 1, title: 'Green India Plantation Drive', description: 'Join hands with corporate volunteers to plant 5000+ native saplings in urban areas to combat pollution.', date: 'July 15, 2026', location: 'Sanjay Gandhi National Park, Mumbai', published: true, ngoName: 'Eco-Care Foundation', instagramId: '7in1impact' },
-        { id: 2, title: 'Skill Development Workshop for Youth', description: 'CSR-supported mentoring and coding bootcamp session to empower underprivileged youth with digital skills.', date: 'August 02, 2026', location: 'Tech Hub, Bangalore', published: true, ngoName: 'EduFuture India NGO', instagramId: '7in1impact' }
-      ];
-      localStorage.setItem('admin_events', JSON.stringify(sanitizeForStorage(events)));
+      events = [];
     }
 
     const savedBlogs = localStorage.getItem('admin_blogs');
     if (savedBlogs) {
       blogs = JSON.parse(savedBlogs);
     } else {
-      blogs = [
-        { id: 1, title: 'The Rise of CSR Partnerships in Rural India', excerpt: 'Exploring how corporations are aligning with local NGOs to construct sustainable educational and healthcare infrastructures.', content: 'Corporate Social Responsibility (CSR) in India has evolved from simple donations to deeply collaborative partnerships...', author: 'Aarav Mehta', date: 'June 18, 2026', published: true, instagramId: '7in1impact' }
-      ];
-      localStorage.setItem('admin_blogs', JSON.stringify(sanitizeForStorage(blogs)));
+      blogs = [];
     }
   }
 
